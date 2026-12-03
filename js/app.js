@@ -347,10 +347,10 @@
       '<div class="wrap foot-grid">' +
       '<div class="foot-brand"><a class="brand" href="#home">' + LOGO + '<span class="brand-word">ورق بحبر</span></a>' +
       '<p>منصة رقمية لبيع الكتب الجامعية والمراجع الأكاديمية المستعملة وشرائها وتبادلها والتبرع بها، مع توصيل مجدول منخفض التكلفة.</p>' +
-      '<p class="foot-tag">' + C.hashtag + '</p></div>' +
+      '<p class="foot-tag">' + C.slogan + '</p></div>' +
       '<div class="foot-col"><h2>المنصة</h2><ul><li><a href="#books">تصفح الكتب</a></li><li><a href="#sell">اعرض كتابك</a></li><li><a href="#exchange">التبادل</a></li><li><a href="#donate">التبرع</a></li><li><a href="#library">مكتبة المنصة</a></li></ul></div>' +
       '<div class="foot-col"><h2>المساعدة</h2><ul><li><a href="#delivery">التوصيل المجدول</a></li><li><a href="#article-inspect">قبل أن تشتري</a></li><li><a href="#article-pricing">كيف تسعّر كتابك</a></li><li><a href="#account">حسابي</a></li></ul></div>' +
-      '<div class="foot-col"><h2>المركز الإعلامي</h2><ul><li><a href="#media">الحملة والمقالات</a></li><li><button type="button" data-action="go-media" data-target="m-brand">الهوية البصرية</button></li><li><button type="button" data-action="go-media" data-target="m-press">البيان الصحفي</button></li></ul></div>' +
+      '<div class="foot-col"><h2>المركز الإعلامي</h2><ul><li><a href="#media">المقالات</a></li><li><button type="button" data-action="go-media" data-target="m-brand">الهوية البصرية</button></li><li><button type="button" data-action="go-media" data-target="m-press">البيان الصحفي</button></li></ul></div>' +
       '</div>' +
       '<div class="wrap"><div class="foot-bottom"><span>مشروع تخرج · قسم الإعلام الإلكتروني · الجامعة السعودية الإلكترونية · ' + new Date().getFullYear() + '</span>' +
       '<span class="foot-col"><button type="button" data-action="reset-demo">إعادة ضبط البيانات التجريبية</button></span></div></div>';
@@ -423,9 +423,9 @@
     '</div></section>' +
 
     '<section class="section band"><div class="wrap">' +
-      '<div class="sec-head"><div><p class="kicker">من المركز الإعلامي</p><h2>' + esc(C.hashtag) + '</h2><p>حملة المنصة التوعوية، ومقالات تساعدك في البيع والشراء والتبادل.</p></div><a class="btn btn-ghost" href="#media">زر المركز الإعلامي</a></div>' +
-      '<div class="media-teaser">' + poster(0) +
-        '<div class="a-list">' + CT.articles.slice(0, 3).map(articleItem).join('') + '</div></div>' +
+      '<div class="sec-head"><div><p class="kicker">من المركز الإعلامي</p><h2>اقرأ قبل أن تبيع أو تشتري</h2><p>أدلة قصيرة من فريق التحرير في التسعير وفحص الكتاب والتبادل والتبرع.</p></div><a class="btn btn-ghost" href="#media">زر المركز الإعلامي</a></div>' +
+      '<div class="articles">' + articleFeature(CT.articles[0]) +
+        '<div class="a-list">' + CT.articles.slice(1, 4).map(articleItem).join('') + '</div></div>' +
     '</div></section>' +
 
     '<section class="section"><div class="wrap lib-teaser">' +
@@ -855,57 +855,24 @@
   }
 
   /* ---------- المركز الإعلامي ---------- */
-  function poster(i) {
-    var cap = CT.campaign.posters[i].caption;
-    var inner = [
-      '<div class="poster poster-note" role="img" aria-label="منشور الحملة: لا تخلّيه في الدرج، خلّه يكمل رحلته"><div class="poster-in"><div class="p-top"><span class="p-logo">ورق بحبر</span><span class="p-tag">حملة توعوية</span></div>' +
-        '<p class="p-head">لا تخلّيه في الدرج…<br><mark>خلّه يكمل رحلته</mark></p>' +
-        '<div class="p-bottom"><span class="p-hash">' + C.hashtag + '</span><span class="p-cta">اعرضه في ورق بحبر</span></div></div></div>',
-      '<div class="poster poster-swap" role="img" aria-label="منشور التبادل: كتب الفصل اللي فات؟ بدّلها بكتب الفصل الجاي"><div class="poster-in"><div class="p-top"><span class="p-logo">ورق بحبر</span><span class="p-tag">التبادل</span></div>' +
-        '<svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 18h96M92 4l14 14-14 14"/><path d="M110 44H14M28 30L14 44l14 14"/></svg>' +
-        '<p class="p-head">كتب الفصل اللي فات؟<br><mark>بدّلها</mark> بكتب الفصل الجاي</p>' +
-        '<div class="p-bottom"><span class="p-hash">' + C.hashtag + '</span><span class="p-cta">بلا ما تدفع ثمن كتاب</span></div></div></div>',
-      '<div class="poster poster-gift" role="img" aria-label="منشور التبرع: كتاب واحد منك يخفف فصلاً كاملاً عن طالب آخر"><div class="poster-in"><div class="p-top"><span class="p-logo">ورق بحبر</span><span class="p-tag">مكتبة المنصة</span></div>' +
-        '<p class="p-head">كتاب واحد منك<br><mark>يخفّف فصلاً كاملاً</mark><br>عن طالب آخر</p>' +
-        '<div class="p-bottom"><span class="p-hash">' + C.hashtag + '</span><span class="p-cta">الاستلام مجاني من بابك</span></div></div></div>'
-    ][i];
-    return '<figure>' + inner + '<figcaption>' + cap + '</figcaption></figure>';
-  }
   function articleItem(a) {
     return '<a class="a-item" href="#article-' + a.id + '"><span class="a-meta"><span class="a-cat">' + a.category + '</span><span>' + readLabel(a) + '</span></span><h3>' + a.title + '</h3><p class="muted">' + a.excerpt + '</p></a>';
   }
+  function articleFeature(a) {
+    return '<a class="a-feature" href="#article-' + a.id + '"><span class="a-meta"><span class="a-cat">' + a.category + '</span><span>' + readLabel(a) + '</span></span><h3>' + a.title + '</h3><p class="lede" style="font-size:1.05rem">' + a.excerpt + '</p><span class="btn btn-ghost" style="align-self:flex-start">اقرأ المقال</span></a>';
+  }
   function pageMedia() {
-    var cp = CT.campaign, br = CT.brand, pr = CT.press, pc = CT.podcast;
-    var subnav = [['m-campaign', 'الحملة'], ['m-articles', 'المقالات'], ['m-calendar', 'التقويم التحريري'], ['m-podcast', 'البودكاست'], ['m-brand', 'الهوية البصرية'], ['m-press', 'البيان الصحفي'], ['m-voice', 'شاركنا']];
+    var br = CT.brand, pr = CT.press, pc = CT.podcast;
+    var subnav = [['m-articles', 'المقالات'], ['m-podcast', 'البودكاست'], ['m-brand', 'الهوية البصرية'], ['m-press', 'البيان الصحفي'], ['m-voice', 'شاركنا']];
     var feat = CT.articles[0];
     return '<header class="masthead"><div class="wrap"><p class="kicker">المركز الإعلامي</p><h1>نحكي رحلة الكتاب من طالب إلى طالب</h1>' +
-      '<p class="lede">حملة المنصة، ومقالات تساعدك في البيع والشراء والتبادل، وخطة المحتوى على منصات التواصل، والهوية البصرية وأدوات الإعلام.</p>' +
+      '<p class="lede">مقالات تساعدك في البيع والشراء والتبادل، والبودكاست، والهوية البصرية وأدوات الإعلام.</p>' +
       '<nav class="subnav" aria-label="أقسام المركز الإعلامي">' + subnav.map(function (s) { return '<button type="button" data-action="scroll" data-target="' + s[0] + '">' + s[1] + '</button>'; }).join('') + '</nav></div></header>' +
 
-      '<section class="section m-section" id="m-campaign"><div class="wrap stack" style="--gap:40px">' +
-        '<div class="split"><div class="stack" style="--gap:14px"><p class="kicker">الحملة التوعوية</p><p class="hashtag">' + C.hashtag + '</p><p class="lede">' + cp.summary + '</p></div>' +
-        '<dl class="brief">' + cp.brief.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + x[1] + '</dd>'; }).join('') + '</dl></div>' +
-        '<div class="stack" style="--gap:18px"><h2 style="font-size:1.9rem">مراحل الحملة</h2><ol class="phases steps" style="list-style:none;padding:0">' +
-          cp.phases.map(function (p, i) { return '<li class="step"><span class="step-n">' + (i + 1) + '</span><h3>' + p.title + '</h3><p>' + p.text + '</p></li>'; }).join('') + '</ol></div>' +
-        '<div class="stack" style="--gap:18px"><h2 style="font-size:1.9rem">تصاميم المنشورات</h2><div class="posters">' + poster(0) + poster(1) + poster(2) + '</div></div>' +
-        '<div class="stack" style="--gap:18px"><div><h2 style="font-size:1.9rem">القصة المحورية: رحلة كتاب واحد</h2><p class="muted">قصة توضيحية تُبنى عليها فيديوهات الإطلاق.</p></div><ol class="story">' +
-          cp.story.map(function (s) { return '<li><b>' + s.when + '</b><p>' + s.text + '</p></li>'; }).join('') + '</ol></div>' +
-      '</div></section>' +
-
-      '<section class="section m-section band" id="m-articles"><div class="wrap">' +
+      '<section class="section m-section" id="m-articles"><div class="wrap">' +
         '<div class="sec-head"><div><p class="kicker">المقالات</p><h2>أدلة قصيرة لكل خطوة</h2></div></div>' +
-        '<div class="articles"><a class="a-feature" href="#article-' + feat.id + '"><span class="a-meta"><span class="a-cat">' + feat.category + '</span><span>' + readLabel(feat) + '</span></span><h3>' + feat.title + '</h3><p class="lede" style="font-size:1.05rem">' + feat.excerpt + '</p><span class="btn btn-ghost" style="align-self:flex-start">اقرأ المقال</span></a>' +
+        '<div class="articles">' + articleFeature(feat) +
         '<div class="a-list">' + CT.articles.slice(1).map(articleItem).join('') + '</div></div>' +
-      '</div></section>' +
-
-      '<section class="section m-section" id="m-calendar"><div class="wrap stack" style="--gap:24px">' +
-        '<div class="sec-head" style="margin:0"><div><p class="kicker">التقويم التحريري</p><h2>أسبوع محتوى نموذجي على منصات التواصل</h2><p>يتكرر أسبوعياً، وتتغير أولوياته مع مواسم الفصل الدراسي.</p></div></div>' +
-        '<div class="table-wrap"><table><thead><tr><th scope="col">اليوم</th><th scope="col">المنصة</th><th scope="col">نوع المحتوى</th><th scope="col">الفكرة</th><th scope="col">الشكل</th></tr></thead><tbody>' +
-          CT.calendar.map(function (r) { return '<tr><td class="day-cell">' + r.day + '</td><td>' + r.platform + '</td><td>' + r.type + '</td><td>' + r.idea + '</td><td>' + r.format + '</td></tr>'; }).join('') +
-        '</tbody></table></div>' +
-        '<div class="seasons">' + CT.seasons.map(function (s) { return '<div class="season"><b>' + s.when + '</b><span>' + s.focus + '</span></div>'; }).join('') + '</div>' +
-        '<div class="stack" style="--gap:12px"><h3 style="font-size:1.5rem">الحسابات المقترحة للمنصة</h3><div class="social-row">' +
-          CT.socials.map(function (s) { return '<div class="social"><b>' + s.name + '</b><span>' + C.handle + '</span><small>' + s.use + '</small></div>'; }).join('') + '</div></div>' +
       '</div></section>' +
 
       '<section class="section m-section band" id="m-podcast"><div class="wrap">' +
@@ -956,7 +923,7 @@
       '<h1>' + a.title + '</h1><p class="lede">' + a.excerpt + '</p>' +
       '<p class="a-meta"><span>فريق تحرير ورق بحبر</span><span>' + readLabel(a) + '</span></p>' +
       '<div class="a-body">' + body + '</div>' +
-      '<div class="a-foot"><span class="hand" style="color:var(--ink);font-size:1.3rem">' + C.hashtag + '</span><button class="btn btn-ghost btn-sm" type="button" data-action="copy-link">' + icon('link') + 'انسخ رابط المقال</button></div>' +
+      '<div class="a-foot"><span class="hand" style="color:var(--ink);font-size:1.3rem">' + C.slogan + '</span><button class="btn btn-ghost btn-sm" type="button" data-action="copy-link">' + icon('link') + 'انسخ رابط المقال</button></div>' +
       '<div class="stack" style="--gap:0;margin-top:20px"><p class="kicker" style="margin-bottom:12px">اقرأ أيضاً</p>' + others.map(articleItem).join('') + '</div>' +
       '</article></div>';
   }
